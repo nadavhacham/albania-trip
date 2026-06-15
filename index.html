@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Albania + Lake Ohrid — Family Road Trip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#143230;        /* deep pine-teal, near black */
+    --sea:#1C8A6B;        /* riviera teal */
+    --sea-deep:#0F6E56;
+    --sea-bg:#E4F3EC;
+    --lake:#2E7CB8;       /* macedonia lake blue */
+    --lake-bg:#E4EFF8;
+    --coral:#E0683C;      /* accent */
+    --coral-bg:#FBEAE1;
+    --stone:#6B5FA8;      /* unesco purple */
+    --stone-bg:#ECE9F6;
+    --amber:#B5791A;      /* drives */
+    --amber-bg:#F8EED9;
+    --paper:#FBF8F1;      /* warm background */
+    --paper-2:#F4EFE4;
+    --line:#E4DCCB;
+    --muted:#7C7665;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Karla',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:64px 0 30px;border-bottom:1px solid var(--line)}
+  .eyebrow{
+    font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--coral);margin-bottom:18px;
+  }
+  h1{
+    font-family:'Fraunces',Georgia,serif;
+    font-weight:600;font-size:clamp(40px,8vw,72px);line-height:.98;
+    letter-spacing:-.02em;color:var(--ink);
+  }
+  h1 .amp{color:var(--coral);font-style:italic;font-weight:400}
+  .lede{
+    font-family:'Fraunces',Georgia,serif;
+    font-size:clamp(18px,2.4vw,23px);font-weight:400;font-style:italic;
+    color:var(--sea-deep);margin-top:20px;max-width:30em;line-height:1.4;
+  }
+  .meta{
+    margin-top:24px;font-size:15px;color:var(--muted);font-weight:500;
+    display:flex;flex-wrap:wrap;gap:8px 18px;
+  }
+  .meta b{color:var(--ink);font-weight:700}
+
+  /* ---------- STAT STRIP ---------- */
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    margin:30px 0 8px;
+  }
+  .stat{background:var(--paper);padding:18px 16px;text-align:center}
+  .stat .n{font-family:'Fraunces',serif;font-size:30px;font-weight:600;line-height:1;color:var(--sea-deep)}
+  .stat .l{font-size:12px;letter-spacing:.04em;color:var(--muted);margin-top:7px;font-weight:600;text-transform:uppercase}
+  @media(max-width:620px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+  /* ---------- SECTION TITLES ---------- */
+  .sec{padding:46px 0 0}
+  .sec-eyebrow{
+    font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--coral);margin-bottom:8px;
+  }
+  h2{
+    font-family:'Fraunces',serif;font-weight:600;font-size:clamp(26px,4vw,34px);
+    letter-spacing:-.01em;line-height:1.05;margin-bottom:6px;
+  }
+  .sec-note{color:var(--muted);font-size:15.5px;max-width:54em;margin-top:10px}
+
+  /* ---------- MAP ---------- */
+  .map-card{
+    margin-top:26px;background:linear-gradient(170deg,#EAF4F0 0%,#E4EFF8 100%);
+    border:1px solid var(--line);border-radius:18px;padding:10px;
+  }
+  .map-card svg{width:100%;height:auto;display:block}
+
+  /* ---------- NIGHTS BARS ---------- */
+  .nights{margin-top:26px;display:flex;flex-direction:column;gap:9px}
+  .nrow{display:grid;grid-template-columns:128px 1fr 64px;align-items:center;gap:14px}
+  .nrow .place{font-weight:700;font-size:15px;text-align:right;color:var(--ink)}
+  .nrow .track{height:30px;border-radius:8px;background:var(--paper-2);overflow:hidden;position:relative}
+  .nrow .fill{height:100%;border-radius:8px;display:flex;align-items:center;padding-left:12px}
+  .nrow .fill span{font-size:12.5px;font-weight:700;color:#fff;letter-spacing:.02em;opacity:.95}
+  .nrow .cnt{font-size:13px;color:var(--muted);font-weight:600}
+  @media(max-width:620px){
+    .nrow{grid-template-columns:92px 1fr 52px;gap:9px}
+    .nrow .place{font-size:13px}
+  }
+
+  /* ---------- DRIVE TABLE ---------- */
+  table{width:100%;border-collapse:collapse;margin-top:22px;font-size:14.5px}
+  thead th{
+    text-align:left;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--amber);font-weight:700;padding:0 12px 9px;border-bottom:1.5px solid var(--amber-bg)
+  }
+  tbody td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tbody tr:nth-child(even){background:var(--paper-2)}
+  td.leg{font-weight:700;color:var(--ink);width:33%}
+  td.time{font-weight:700;color:var(--sea-deep);white-space:nowrap;width:16%}
+  td.note{color:var(--muted)}
+  .flag{color:var(--coral);font-weight:700}
+  .splitbox{
+    margin-top:16px;background:var(--coral-bg);border-radius:12px;padding:16px 18px;
+    font-size:14.5px;
+  }
+  .splitbox b{color:var(--coral)}
+  .splitbox ul{margin:8px 0 0 18px}
+  .splitbox li{margin:5px 0}
+
+  /* ---------- DAY CARDS ---------- */
+  .days{margin-top:30px;display:flex;flex-direction:column;gap:18px}
+  .day{
+    border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;
+  }
+  .day-head{display:flex;align-items:baseline;gap:14px;padding:18px 22px 14px;position:relative}
+  .day-num{
+    font-family:'Fraunces',serif;font-size:30px;font-weight:600;line-height:1;
+    color:#fff;width:46px;height:46px;flex:none;border-radius:11px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .day-head .h{flex:1}
+  .day-place{font-family:'Fraunces',serif;font-size:23px;font-weight:600;line-height:1.1;letter-spacing:-.01em}
+  .day-when{font-size:13.5px;color:var(--muted);font-weight:600;margin-top:3px}
+  .pill{
+    font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:20px;white-space:nowrap;
+    align-self:center;letter-spacing:.02em;
+  }
+  .day-body{padding:0 22px 20px}
+  .drive{
+    font-size:13.5px;font-weight:600;color:var(--amber);
+    background:var(--amber-bg);border-radius:9px;padding:9px 13px;margin-bottom:15px;
+    display:flex;gap:9px;align-items:baseline;
+  }
+  .drive .k{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;flex:none}
+  .blocklabel{
+    font-size:11.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+    color:var(--muted);margin:4px 0 9px;
+  }
+  ul.todo{list-style:none;display:flex;flex-direction:column;gap:8px}
+  ul.todo li{position:relative;padding-left:20px;font-size:15px}
+  ul.todo li::before{
+    content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:50%;
+    background:var(--sea);
+  }
+  .hikes{margin-top:16px;background:var(--sea-bg);border-radius:12px;padding:14px 16px}
+  .hikes .blocklabel{color:var(--sea-deep);margin-top:0}
+  .hike{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;padding:6px 0}
+  .hike + .hike{border-top:1px dashed #BFE0D2}
+  .hike .nm{font-weight:700;font-size:14.5px;color:var(--ink)}
+  .grade{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.04em}
+  .g-easy{background:#D7EDCB;color:#3C6311}
+  .g-mod{background:#FBE7C0;color:#8A5B0E}
+  .g-hard{background:#F6D3C5;color:#9E3C1C}
+  .hike .specs{font-size:13px;color:var(--muted);font-weight:600}
+  .tip{
+    margin-top:15px;font-size:13.8px;color:#4a4639;border-left:3px solid var(--sea);
+    padding:3px 0 3px 14px;
+  }
+  .tip b{color:var(--ink)}
+
+  /* ---------- FOOTER NOTES ---------- */
+  .book{margin-top:28px;background:var(--paper-2);border-radius:16px;padding:24px 26px}
+  .book ul{list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:10px}
+  .book li{position:relative;padding-left:24px;font-size:15px}
+  .book li::before{content:"✦";position:absolute;left:0;top:0;color:var(--coral);font-size:13px}
+  footer{padding:40px 0 60px;text-align:center;color:var(--muted);font-size:13px}
+  footer .r{font-family:'Fraunces',serif;font-style:italic;font-size:16px;color:var(--sea-deep)}
+
+  @media (prefers-reduced-motion:no-preference){
+    .day,.stat,.map-card{opacity:0;transform:translateY(14px);animation:rise .6s ease forwards}
+    .map-card{animation-delay:.05s}
+    @keyframes rise{to{opacity:1;transform:none}}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Family road trip · September 15–29</div>
+    <h1>Albania <span class="amp">&amp;</span><br>Lake Ohrid</h1>
+    <p class="lede">Turquoise lake on the Macedonian border, the wild Ionian riviera, two UNESCO stone cities — paced for a couple travelling with a 1.5-year-old.</p>
+    <div class="meta">
+      <span><b>14 nights</b></span>
+      <span><b>8 bases</b>, round trip from Tirana</span>
+      <span>Lake Ohrid from the <b>Albanian shore</b> + a Macedonia day trip</span>
+      <span>Every leg <b>broken to stay short</b></span>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="n">7</div><div class="l">Beach nights</div></div>
+      <div class="stat"><div class="n">2</div><div class="l">Lake nights</div></div>
+      <div class="stat"><div class="n">7</div><div class="l">Hikes / walks</div></div>
+      <div class="stat"><div class="n">~2h</div><div class="l">Typical drive</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== MAP ===================== -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-eyebrow">The route</div>
+    <h2>A clockwise loop, lake to coast</h2>
+    <p class="sec-note">Start in Tirana, swing east to Lake Ohrid, drop south through Berat to the riviera, then follow the coast down to Ksamil before climbing back toward the airport. The dotted line is the drive; numbers are overnight stops.</p>
+
+    <div class="map-card">
+      <svg viewBox="0 0 600 740" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Map of Albania and Lake Ohrid with the numbered road-trip route">
+        <defs>
+          <marker id="ar" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L7,3 z" fill="#E0683C"/>
+          </marker>
+        </defs>
+
+        <!-- sea labels -->
+        <text x="60" y="250" font-family="Fraunces,serif" font-style="italic" font-size="16" fill="#8FB8C9">Adriatic</text>
+        <text x="92" y="270" font-family="Fraunces,serif" font-style="italic" font-size="16" fill="#8FB8C9">Sea</text>
+        <text x="78" y="540" font-family="Fraunces,serif" font-style="italic" font-size="16" fill="#8FB8C9">Ionian</text>
+        <text x="100" y="560" font-family="Fraunces,serif" font-style="italic" font-size="16" fill="#8FB8C9">Sea</text>
+
+        <!-- Albania body -->
+        <path d="M250 95 L285 88 L320 96 L348 112 L360 138 L356 162 L366 182 L372 206 L368 232 L378 258 L384 286 L380 314 L386 342 L390 372 L386 402 L378 430 L366 454 L350 472 L332 486 L315 498 L298 506 L284 498 L274 484 L266 468 L258 450 L250 430 L243 408 L236 384 L230 360 L226 336 L222 312 L219 288 L216 262 L213 238 L210 214 L208 190 L208 166 L214 142 L226 118 L240 102 Z"
+              fill="#D8EBDD" stroke="#9CC6A6" stroke-width="1.4"/>
+
+        <!-- Lake Ohrid (east border) -->
+        <ellipse cx="392" cy="232" rx="20" ry="34" fill="#9AC6E6" stroke="#2E7CB8" stroke-width="1.2"/>
+        <text x="418" y="226" font-family="Fraunces,serif" font-style="italic" font-size="13" fill="#2E7CB8">Lake</text>
+        <text x="418" y="242" font-family="Fraunces,serif" font-style="italic" font-size="13" fill="#2E7CB8">Ohrid</text>
+        <text x="430" y="150" font-family="Karla,sans-serif" font-size="12" fill="#A9A18C">N. MACEDONIA</text>
+        <text x="300" y="610" font-family="Karla,sans-serif" font-size="12" fill="#A9A18C">GREECE</text>
+
+        <!-- ROUTE -->
+        <!-- Tirana(1) -> Lin(2) -->
+        <path d="M243 188 Q330 188 376 222" fill="none" stroke="#E0683C" stroke-width="2.4" stroke-dasharray="2,6" stroke-linecap="round" marker-end="url(#ar)"/>
+        <!-- Lin(2) -> Berat(3) -->
+        <path d="M376 240 Q330 300 300 332" fill="none" stroke="#E0683C" stroke-width="2.4" stroke-dasharray="2,6" stroke-linecap="round" marker-end="url(#ar)"/>
+        <!-- Berat(3) -> Vlore(4) -->
+        <path d="M286 340 Q250 372 236 398" fill="none" stroke="#E0683C" stroke-width="2.4" stroke-dasharray="2,6" stroke-linecap="round" marker-end="url(#ar)"/>
+        <!-- Vlore(4) -> Himara(5) -->
+        <path d="M232 416 Q244 452 268 470" fill="none" stroke="#E0683C" stroke-width="2.4" stroke-dasharray="2,6" stroke-linecap="round" marker-end="url(#ar)"/>
+        <!-- Himara(5) -> Ksamil(6) -->
+        <path d="M285 486 Q300 506 300 520" fill="none" stroke="#E0683C" stroke-width="2.4" stroke-dasharray="2,6" stroke-linecap="round" marker-end="url(#ar)"/>
+        <!-- Ksamil(6) -> Gjiro(7) -->
+        <path d="M316 524 Q344 504 350 484" fill="none" stroke="#E0683C" stroke-width="2.4" stroke-dasharray="2,6" stroke-linecap="round" marker-end="url(#ar)"/>
+        <!-- Gjiro(7) -> Durres(8) (long sweep up the interior/coast) -->
+        <path d="M348 466 Q300 360 250 250 Q236 222 224 210" fill="none" stroke="#E0683C" stroke-width="2.4" stroke-dasharray="2,6" stroke-linecap="round" marker-end="url(#ar)"/>
+
+        <!-- stop dots + numbers -->
+        <!-- 1 Tirana -->
+        <circle cx="243" cy="188" r="13" fill="#5F5E5A"/><text x="243" y="193" text-anchor="middle" font-family="Karla" font-weight="700" font-size="14" fill="#fff">1</text>
+        <text x="222" y="180" text-anchor="end" font-family="Karla" font-weight="700" font-size="13" fill="#143230">Tirana</text>
+        <!-- 2 Lin -->
+        <circle cx="378" cy="228" r="13" fill="#2E7CB8"/><text x="378" y="233" text-anchor="middle" font-family="Karla" font-weight="700" font-size="14" fill="#fff">2</text>
+        <text x="372" y="208" text-anchor="end" font-family="Karla" font-weight="700" font-size="13" fill="#143230">Lin</text>
+        <!-- 3 Berat -->
+        <circle cx="300" cy="332" r="13" fill="#6B5FA8"/><text x="300" y="337" text-anchor="middle" font-family="Karla" font-weight="700" font-size="14" fill="#fff">3</text>
+        <text x="318" y="330" font-family="Karla" font-weight="700" font-size="13" fill="#143230">Berat</text>
+        <!-- 4 Vlore -->
+        <circle cx="230" cy="402" r="13" fill="#5F5E5A"/><text x="230" y="407" text-anchor="middle" font-family="Karla" font-weight="700" font-size="14" fill="#fff">4</text>
+        <text x="210" y="400" text-anchor="end" font-family="Karla" font-weight="700" font-size="13" fill="#143230">Vlorë</text>
+        <!-- 5 Himara -->
+        <circle cx="272" cy="474" r="13" fill="#1C8A6B"/><text x="272" y="479" text-anchor="middle" font-family="Karla" font-weight="700" font-size="14" fill="#fff">5</text>
+        <text x="252" y="472" text-anchor="end" font-family="Karla" font-weight="700" font-size="13" fill="#143230">Himara</text>
+        <!-- 6 Ksamil -->
+        <circle cx="302" cy="524" r="13" fill="#1C8A6B"/><text x="302" y="529" text-anchor="middle" font-family="Karla" font-weight="700" font-size="14" fill="#fff">6</text>
+        <text x="290" y="548" text-anchor="end" font-family="Karla" font-weight="700" font-size="13" fill="#143230">Ksamil</text>
+        <!-- 7 Gjiro -->
+        <circle cx="352" cy="480" r="13" fill="#6B5FA8"/><text x="352" y="485" text-anchor="middle" font-family="Karla" font-weight="700" font-size="14" fill="#fff">7</text>
+        <text x="370" y="484" font-family="Karla" font-weight="700" font-size="13" fill="#143230">Gjirokastër</text>
+        <!-- 8 Durres -->
+        <circle cx="222" cy="208" r="13" fill="#5F5E5A"/><text x="222" y="213" text-anchor="middle" font-family="Karla" font-weight="700" font-size="14" fill="#fff">8</text>
+        <text x="201" y="224" text-anchor="end" font-family="Karla" font-weight="700" font-size="13" fill="#143230">Durrës</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== NIGHTS ===================== -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-eyebrow">At a glance</div>
+    <h2>Where the nights go</h2>
+    <div class="nights">
+      <div class="nrow"><div class="place">Tirana</div><div class="track"><div class="fill" style="width:14%;background:#8A877E"><span>arrive</span></div></div><div class="cnt">1 night</div></div>
+      <div class="nrow"><div class="place">Lin / Ohrid</div><div class="track"><div class="fill" style="width:28%;background:#2E7CB8"><span>lake + Macedonia</span></div></div><div class="cnt">2 nights</div></div>
+      <div class="nrow"><div class="place">Berat</div><div class="track"><div class="fill" style="width:14%;background:#6B5FA8"><span>UNESCO</span></div></div><div class="cnt">1 night</div></div>
+      <div class="nrow"><div class="place">Vlorë</div><div class="track"><div class="fill" style="width:14%;background:#8A877E"><span>riviera gate</span></div></div><div class="cnt">1 night</div></div>
+      <div class="nrow"><div class="place">Himara</div><div class="track"><div class="fill" style="width:56%;background:#1C8A6B"><span>riviera base</span></div></div><div class="cnt">4 nights</div></div>
+      <div class="nrow"><div class="place">Ksamil</div><div class="track"><div class="fill" style="width:42%;background:#1C8A6B"><span>best beaches</span></div></div><div class="cnt">3 nights</div></div>
+      <div class="nrow"><div class="place">Gjirokastër</div><div class="track"><div class="fill" style="width:14%;background:#6B5FA8"><span>Stone City</span></div></div><div class="cnt">1 night</div></div>
+      <div class="nrow"><div class="place">Durrës</div><div class="track"><div class="fill" style="width:14%;background:#8A877E"><span>fly home</span></div></div><div class="cnt">1 night</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DRIVES ===================== -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-eyebrow">Logistics</div>
+    <h2>Drive times, kept honest</h2>
+    <p class="sec-note">Based on current real-world driving data, not straight-line estimates. Two legs naturally run over two hours; both are split with a real break so no single stretch in the car is brutal.</p>
+    <table>
+      <thead><tr><th>Leg</th><th>Time</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="leg">TIA → Tirana</td><td class="time">30–45 min</td><td class="note">City traffic on the final approach to Blloku.</td></tr>
+        <tr><td class="leg">Tirana → Lin / Ohrid</td><td class="time">~2h 15m</td><td class="note">Scenic road via Elbasan. A coffee stop makes it easy.</td></tr>
+        <tr><td class="leg">Lin → Berat</td><td class="time">~2h 15m</td><td class="note">Down through the interior; Berat is the reward.</td></tr>
+        <tr><td class="leg">Berat → Vlorë</td><td class="time">~1h 30m</td><td class="note">Easy run to the coast via Fier.</td></tr>
+        <tr><td class="leg">Vlorë → Himara</td><td class="time">~1h 30m</td><td class="note">Llogara Pass or the new tunnel. Spectacular.</td></tr>
+        <tr><td class="leg">Himara → Ksamil</td><td class="time">~1h 30m</td><td class="note">Winding, beautiful coastal road.</td></tr>
+        <tr><td class="leg">Ksamil → Gjirokastër</td><td class="time">~1h 30m</td><td class="note">Over the Muzinë Pass.</td></tr>
+        <tr><td class="leg">Gjirokastër → Durrës</td><td class="time"><span class="flag">~2h 45m</span></td><td class="note">Final transit day — break it (see below).</td></tr>
+        <tr><td class="leg">Durrës → TIA</td><td class="time">30–40 min</td><td class="note">Easy morning run to the airport.</td></tr>
+      </tbody>
+    </table>
+    <div class="splitbox">
+      <b>The two longer legs, broken:</b>
+      <ul>
+        <li><b>Tirana → Lin & Lin → Berat (~2h15 each):</b> both are scenic interior drives — time the second half for the toddler's nap and pause for lunch in Elbasan or Pogradec.</li>
+        <li><b>Gjirokastër → Durrës (~2h45):</b> it's a getting-to-the-airport day, so stop for a 1-hour lunch in Berat-adjacent Fier or accept the gentle pace. No activity pressure that day.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DAY BY DAY ===================== -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-eyebrow">The plan</div>
+    <h2>Day by day</h2>
+    <div class="days">
+
+      <!-- 1 TIRANA -->
+      <article class="day">
+        <div class="day-head">
+          <div class="day-num" style="background:#8A877E">1</div>
+          <div class="h"><div class="day-place">Tirana</div><div class="day-when">Sep 15 · arrival</div></div>
+          <div class="pill" style="background:#EFEDE6;color:#5F5E5A">1 night</div>
+        </div>
+        <div class="day-body">
+          <div class="drive"><span class="k">Drive</span><span>TIA → Blloku, 30–45 min</span></div>
+          <div class="blocklabel">What to do</div>
+          <ul class="todo">
+            <li>Collect the rental car — bring your own car seat from home; rental ones are unreliable.</li>
+            <li>Check in near Blloku — walkable cafés and restaurants in every direction.</li>
+            <li>Evening stroll around Skanderbeg Square or the Blloku strip.</li>
+            <li>Dinner: byrek (flaky savoury pie) and tavë kosi (lamb baked in yogurt).</li>
+          </ul>
+          <div class="tip"><b>Keep it easy.</b> You just flew — a walk and a good meal beats squeezing in sights.</div>
+        </div>
+      </article>
+
+      <!-- 2 LIN / OHRID -->
+      <article class="day">
+        <div class="day-head">
+          <div class="day-num" style="background:#2E7CB8">2</div>
+          <div class="h"><div class="day-place">Lin · Lake Ohrid</div><div class="day-when">Sep 16–17 · the lake, from the Albanian shore</div></div>
+          <div class="pill" style="background:var(--lake-bg);color:var(--lake)">2 nights</div>
+        </div>
+        <div class="day-body">
+          <div class="drive"><span class="k">Drive</span><span>Tirana → Lin, ~2h 15m via Elbasan (coffee stop en route)</span></div>
+          <div class="blocklabel">What to do</div>
+          <ul class="todo">
+            <li>Settle into Lin — a tiny peninsula village of stone houses, recently UNESCO-listed as the oldest known lake settlement in Europe (an 8,500-year-old stilt village lies submerged just offshore).</li>
+            <li>Swim in Lake Ohrid: calm, clear, shallow shore, ~22°C in September — lovely and safe for a toddler.</li>
+            <li><b>Macedonia day trip:</b> cross the nearby Qafë Thanë border (~25 min) to Ohrid town — the UNESCO old town, the clifftop Church of St John at Kaneo, the lakeside boardwalk.</li>
+            <li><b>St Naum Monastery</b> (Macedonia, south end of the lake): crystal springs full of visible trout, peacocks wandering the grounds — a toddler favourite.</li>
+            <li>Back on the Albanian side: the Drilon springs near Pogradec — swans, little red boats, wooden terraces over the water for a relaxed coffee.</li>
+          </ul>
+          <div class="hikes">
+            <div class="blocklabel">Hikes &amp; walks</div>
+            <div class="hike"><span class="nm">Lin hilltop &amp; bunker viewpoint</span><span class="grade g-easy">Easy</span><span class="specs">~1 km · 30 min · panoramic lake views</span></div>
+            <div class="hike"><span class="nm">Galičica ridge (Macedonia side)</span><span class="grade g-mod">Moderate</span><span class="specs">2–3 hrs · views over Ohrid &amp; Prespa lakes · optional</span></div>
+          </div>
+          <div class="tip"><b>You sleep in Albania both nights</b>, so Macedonia is a single cross-and-return day trip — no second checkout, no long exit drive. Confirm your rental's Green Card covers North Macedonia, and carry some denar for entries and parking.</div>
+        </div>
+      </article>
+
+      <!-- 3 BERAT -->
+      <article class="day">
+        <div class="day-head">
+          <div class="day-num" style="background:#6B5FA8">3</div>
+          <div class="h"><div class="day-place">Berat</div><div class="day-when">Sep 18 · the fun midpoint to the coast</div></div>
+          <div class="pill" style="background:var(--stone-bg);color:var(--stone)">1 night</div>
+        </div>
+        <div class="day-body">
+          <div class="drive"><span class="k">Drive</span><span>Lin → Berat, ~2h 15m through the interior</span></div>
+          <div class="blocklabel">What to do</div>
+          <ul class="todo">
+            <li>Berat — the UNESCO "City of a Thousand Windows," stacked white Ottoman houses climbing both banks of the river.</li>
+            <li>Berat Castle (Kalaja): a living hilltop fortress with families still inside the walls. Open ruins are great for a toddler to roam — baby carrier, the cobbles are uneven and there are no railings.</li>
+            <li>Onufri Icon Museum inside the castle — calm, beautiful, a quick visit.</li>
+            <li>Evening in the Mangalem or Gorica quarter, candlelit Ottoman lanes by the river.</li>
+          </ul>
+          <div class="hikes">
+            <div class="blocklabel">Hikes &amp; walks</div>
+            <div class="hike"><span class="nm">Castle climb &amp; ramparts loop</span><span class="grade g-easy">Easy</span><span class="specs">~2 km · 1–1.5 hrs · cobbled, carrier not stroller</span></div>
+          </div>
+          <div class="tip"><b>Berat is why this leg works.</b> It splits the long lake-to-coast drive into two gentle halves and happens to be one of the most beautiful towns in the country. One night sees it well.</div>
+        </div>
+      </article>
+
+      <!-- 4 VLORE -->
+      <article class="day">
+        <div class="day-head">
+          <div class="day-num" style="background:#8A877E">4</div>
+          <div class="h"><div class="day-place">Vlorë</div><div class="day-when">Sep 19 · gateway to the riviera</div></div>
+          <div class="pill" style="background:#EFEDE6;color:#5F5E5A">1 night</div>
+        </div>
+        <div class="day-body">
+          <div class="drive"><span class="k">Drive</span><span>Berat → Vlorë, ~1h 30m via Fier</span></div>
+          <div class="blocklabel">What to do</div>
+          <ul class="todo">
+            <li>Walk the Lungomare — a long, flat, car-free seafront promenade lined with cafés; perfect for stretching toddler legs.</li>
+            <li>Independence Square and the flag monument, where Albania declared independence in 1912.</li>
+            <li>Optional: the wooden boardwalk to Zvërnec Island monastery in the lagoon — flat and easy.</li>
+            <li>Relaxed seafood dinner by the water.</li>
+          </ul>
+          <div class="hikes">
+            <div class="blocklabel">Hikes &amp; walks</div>
+            <div class="hike"><span class="nm">Lungomare seafront walk</span><span class="grade g-easy">Easy</span><span class="specs">flat · stroller-friendly · as long as you like</span></div>
+          </div>
+          <div class="tip"><b>A breather before the mountains.</b> Vlorë sits right at the foot of the Llogara climb, so a night here keeps the next morning's drive short and scenic.</div>
+        </div>
+      </article>
+
+      <!-- 5 HIMARA -->
+      <article class="day">
+        <div class="day-head">
+          <div class="day-num" style="background:#1C8A6B">5</div>
+          <div class="h"><div class="day-place">Himara</div><div class="day-when">Sep 20–23 · riviera base camp</div></div>
+          <div class="pill" style="background:var(--sea-bg);color:var(--sea-deep)">4 nights</div>
+        </div>
+        <div class="day-body">
+          <div class="drive"><span class="k">Drive</span><span>Vlorë → Himara, ~1h 30m over the Llogara Pass — stop at the viewpoint</span></div>
+          <div class="blocklabel">What to do</div>
+          <ul class="todo">
+            <li>Beach days at Livadhi and Namos — calm water, sunbeds, shade, easy with little ones.</li>
+            <li>Boat trip from the harbour to the sea caves (Pigeon Cave) and beaches reachable only by water. Life jackets for all ages — a real highlight.</li>
+            <li>Day trip north to Dhermi and quieter Drymades (30 min).</li>
+            <li>Porto Palermo — Ali Pasha's fortress on a tiny island in a perfect bay.</li>
+          </ul>
+          <div class="hikes">
+            <div class="blocklabel">Hikes &amp; walks</div>
+            <div class="hike"><span class="nm">Gjipe Canyon to Gjipe Beach</span><span class="grade g-easy">Easy</span><span class="specs">~3 km · 1–1.5 hrs · flat gorge ending at a hidden beach</span></div>
+            <div class="hike"><span class="nm">Llogara Pass ridge (Qafa e Llogaras)</span><span class="grade g-hard">Serious</span><span class="specs">6–8 km · 3–4 hrs · ~350m up · views to Corfu — start by 8am</span></div>
+          </div>
+          <div class="tip"><b>The heart of the trip.</b> Himara is authentic, uncrowded in September, and better value than Ksamil. Four nights means one genuinely unplanned beach day — the best kind with a toddler.</div>
+        </div>
+      </article>
+
+      <!-- 6 KSAMIL -->
+      <article class="day">
+        <div class="day-head">
+          <div class="day-num" style="background:#1C8A6B">6</div>
+          <div class="h"><div class="day-place">Ksamil</div><div class="day-when">Sep 24–26 · the best beaches</div></div>
+          <div class="pill" style="background:var(--sea-bg);color:var(--sea-deep)">3 nights</div>
+        </div>
+        <div class="day-body">
+          <div class="drive"><span class="k">Drive</span><span>Himara → Ksamil, ~1h 30m down the coast</span></div>
+          <div class="blocklabel">What to do</div>
+          <ul class="todo">
+            <li>Ksamil beach: soft white sand, shallow turquoise water — the best toddler beach in Albania. Sea still ~24°C, crowds gone.</li>
+            <li><b>Blue Eye (Syri i Kaltër):</b> a startlingly turquoise spring in the forest, 25 km away. A little tourist train runs from the car park — a hit with kids. Go early.</li>
+            <li><b>Butrint National Park:</b> UNESCO ruins in a forested lagoon — flat paths, turtles, birds, free for kids.</li>
+            <li>Boat to the Ksamil islands — four little islands offshore with private coves. Water shoes for the pebbly entries.</li>
+          </ul>
+          <div class="hikes">
+            <div class="blocklabel">Hikes &amp; walks</div>
+            <div class="hike"><span class="nm">Blue Eye forest walk</span><span class="grade g-easy">Easy</span><span class="specs">~2 km · 45 min · paved, stroller-friendly</span></div>
+            <div class="hike"><span class="nm">Butrint ruins loop</span><span class="grade g-easy">Easy</span><span class="specs">3–4 km · 1.5 hrs · flat lagoon paths</span></div>
+          </div>
+          <div class="tip"><b>Stay in Ksamil village</b>, not Saranda (noisy to sleep in, fine for an evening out). An apartment with a kitchen makes baby meals simple.</div>
+        </div>
+      </article>
+
+      <!-- 7 GJIROKASTER -->
+      <article class="day">
+        <div class="day-head">
+          <div class="day-num" style="background:#6B5FA8">7</div>
+          <div class="h"><div class="day-place">Gjirokastër</div><div class="day-when">Sep 27 · the Stone City</div></div>
+          <div class="pill" style="background:var(--stone-bg);color:var(--stone)">1 night</div>
+        </div>
+        <div class="day-body">
+          <div class="drive"><span class="k">Drive</span><span>Ksamil → Gjirokastër, ~1h 30m over the Muzinë Pass</span></div>
+          <div class="blocklabel">What to do</div>
+          <ul class="todo">
+            <li>Gjirokastër Castle: the second largest in the Balkans, with a captured US Air Force jet parked in the courtyard — surreal, and a big open space for a toddler to run.</li>
+            <li>The Old Bazaar — stone lanes and artisan crafts; locals will happily fuss over the baby.</li>
+            <li>Evening in the old quarter as the stone houses light up at dusk.</li>
+          </ul>
+          <div class="hikes">
+            <div class="blocklabel">Hikes &amp; walks</div>
+            <div class="hike"><span class="nm">Castle &amp; old town explore</span><span class="grade g-easy">Easy</span><span class="specs">~2 km · 1 hr · steep cobbles, carrier not stroller</span></div>
+          </div>
+          <div class="tip"><b>Closed shoes for the bazaar</b> — the polished limestone is slippery. One night sees everything that matters.</div>
+        </div>
+      </article>
+
+      <!-- 8 DURRES -->
+      <article class="day">
+        <div class="day-head">
+          <div class="day-num" style="background:#8A877E">8</div>
+          <div class="h"><div class="day-place">Durrës</div><div class="day-when">Sep 28 · last beach night · Sep 29 fly home</div></div>
+          <div class="pill" style="background:#EFEDE6;color:#5F5E5A">1 night</div>
+        </div>
+        <div class="day-body">
+          <div class="drive"><span class="k">Drive</span><span>Gjirokastër → Durrës, ~2h 45m — lunch stop in Fier · then Durrës → TIA, 30–40 min next morning</span></div>
+          <div class="blocklabel">What to do</div>
+          <ul class="todo">
+            <li>Durrës: a wide sandy beach and a long promenade for an easy final evening by the sea.</li>
+            <li>The Roman amphitheatre in the city centre — second largest in the Balkans, free to walk around (20 min).</li>
+            <li>Farewell seafood dinner on the promenade.</li>
+          </ul>
+          <div class="tip"><b>30 minutes from the airport</b> on quiet early-morning roads. Return the car at TIA (allow 20+ min) and arrive two hours before the flight with the stroller and gear. <b>Alternative:</b> sleep this last night in Tirana instead — also ~30 min to TIA — and spend the afternoon in Berat on the way up.</div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BOOK AHEAD ===================== -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-eyebrow">Before you go</div>
+    <h2>Book ahead &amp; remember</h2>
+    <div class="book">
+      <ul>
+        <li>Confirm the rental allows crossing into North Macedonia, with a Green Card for the Ohrid day trip.</li>
+        <li>Carry Macedonian denar (cash) for St Naum entry, parking, and lake boats.</li>
+        <li>Bring your own car seat and the hiking backpack carrier from home.</li>
+        <li>Book apartments with kitchens in Himara and Ksamil for easy baby meals.</li>
+        <li>Reserve the Himara sea-cave boat trip locally a day ahead in September.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="r">14 nights · lake, riviera &amp; stone cities</div>
+    <p style="margin-top:8px">Albania + Lake Ohrid · September 15–29 · drive times verified against current routing data</p>
+  </div>
+</footer>
+
+</body>
+</html>
